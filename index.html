@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHERIA 2050 — Penghijauan Masa Depan & Eko-Teknologi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#040d0a',
+                            900: '#071712',
+                            800: '#0c261e',
+                        },
+                        emeraldGlow: '#10b981',
+                        bioCyan: '#06b6d4',
+                        solarGold: '#f59e0b',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Solarpunk Styling & Utilities */
+        body {
+            background-color: #040d0a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Background Particle Canvas */
+        #bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-panel {
+            background: rgba(12, 38, 30, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-panel-hover {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-panel-hover:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 12px 40px -5px rgba(16, 185, 129, 0.25);
+        }
+
+        /* Gradient Text */
+        .text-gradient-solarpunk {
+            background: linear-gradient(135deg, #34d399 0%, #22d3ee 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #10b981;
+            border: 3px solid #ecfdf5;
+            box-shadow: 0 0 15px #10b981;
+            cursor: pointer;
+            margin-top: -8px;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cyber-Organic SVG Glow */
+        .svg-glow {
+            filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.6));
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040d0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #065f46;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-forest-950">
+
+    <!-- Latar Belakang Partikel Kunang-Kunang & Spora Cahaya Interaktif -->
+    <canvas id="bg-particles"></canvas>
+
+    <!-- Notifikasi Toast Non-Blocking (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navbar Glassmorphic -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 py-3">
+        <nav class="max-w-7xl mx-auto glass-panel rounded-2xl px-5 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-forest-950 font-bold shadow-lg shadow-emerald-500/30 group-hover:rotate-12 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3.5 3.5-6 7.5-6 11a6 6 0 0012 0c0-3.5-2.5-7.5-6-11zm0 7l-3 3m3-1l3 3"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg tracking-wider text-white">AETHERIA</span>
+                    <span class="text-xs block text-emerald-400 font-medium tracking-widest">ECO-TECH 2050</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#visi" class="hover:text-emerald-400 transition-colors">Visi 2050</a>
+                <a href="#teknologi" class="hover:text-cyan-400 transition-colors">Teknologi Hijau</a>
+                <a href="#simulator" class="hover:text-emerald-400 transition-colors">Simulator Tanam</a>
+                <a href="#minigame" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                    Mini-Game Eko
+                </a>
+                <a href="#dampak" class="hover:text-emerald-400 transition-colors">Dampak Global</a>
+            </div>
+
+            <!-- Sound Control & Action -->
+            <div class="flex items-center gap-3">
+                <button id="audio-toggle" title="Suara Alam Sintetis" class="p-2.5 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-emerald-300 transition-all flex items-center gap-2 text-xs font-medium">
+                    <svg id="icon-sound-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                    <svg id="icon-sound-on" class="w-5 h-5 hidden text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <span class="hidden sm:inline" id="audio-label">Suara: Mati</span>
+                </button>
+
+                <a href="#ikrar" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-forest-950 font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-emerald-500/25">
+                    Ambil Ikrar
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-white/5 text-slate-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-2xl p-4 flex flex-col gap-3 text-sm font-medium">
+            <a href="#visi" class="p-2 rounded-lg hover:bg-white/5 text-slate-200">Visi 2050</a>
+            <a href="#teknologi" class="p-2 rounded-lg hover:bg-white/5 text-slate-200">Teknologi Hijau</a>
+            <a href="#simulator" class="p-2 rounded-lg hover:bg-white/5 text-slate-200">Simulator Tanam</a>
+            <a href="#minigame" class="p-2 rounded-lg hover:bg-white/5 text-amber-300">Mini-Game Eko</a>
+            <a href="#dampak" class="p-2 rounded-lg hover:bg-white/5 text-slate-200">Dampak Global</a>
+            <a href="#ikrar" class="p-2.5 rounded-xl bg-emerald-500 text-forest-950 font-bold text-center">Ambil Ikrar Penjaga Bumi</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- 1. HERO SECTION -->
+        <section id="visi" class="min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 flex items-center relative overflow-hidden">
+            <!-- Ambient Radial Glows -->
+            <div class="absolute top-1/4 -left-24 w-96 h-96 bg-emerald-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute bottom-1/4 -right-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Inisiatif Restorasi Biosfer Global • Era Solarpunk
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
+                        Membentuk Ulang Bumi: <br>
+                        <span class="text-gradient-solarpunk">Penghijauan Masa Depan 2050</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Menyatukan bioteknologi rekayasa flora, kecerdasan buatan otonom, dan arsitektur hijau untuk memulihkan paru-paru planet kita. Masa depan bukan lagi beton abu-abu, melainkan simfoni cahaya dan kehidupan.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#simulator" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 text-forest-950 font-bold text-base shadow-xl shadow-emerald-500/25 hover:scale-105 transition-transform flex items-center justify-center gap-2">
+                            <span>Tanam Pohon Virtualmu</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="#minigame" class="w-full sm:w-auto px-7 py-4 rounded-2xl glass-panel hover:bg-white/10 text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                            <span>Mainkan Eco-Drone</span>
+                            <span class="px-2 py-0.5 text-xs rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/30">Arcade</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display text-2xl font-bold text-emerald-400">+42%</div>
+                            <div class="text-xs text-slate-400">Oksigen Urban</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl font-bold text-cyan-400">-2.4°C</div>
+                            <div class="text-xs text-slate-400">Suhu Mikro Kota</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl font-bold text-amber-400">100%</div>
+                            <div class="text-xs text-slate-400">Energi Bio-Surya</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Cyber-Organic Tree SVG Illustration -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square flex items-center justify-center animate-float">
+                        <!-- Orbital Rings -->
+                        <div class="absolute inset-4 rounded-full border border-emerald-500/20 animate-spin-slow"></div>
+                        <div class="absolute inset-12 rounded-full border border-dashed border-cyan-400/30" style="animation: spin 30s linear infinite reverse;"></div>
+                        
+                        <!-- Cyber-Organic Tree SVG -->
+                        <svg viewBox="0 0 400 400" class="w-full h-full svg-glow">
+                            <defs>
+                                <linearGradient id="trunkGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                    <stop offset="0%" stop-color="#064e3b"/>
+                                    <stop offset="50%" stop-color="#10b981"/>
+                                    <stop offset="100%" stop-color="#22d3ee"/>
+                                </linearGradient>
+                                <radialGradient id="canopyGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.5"/>
+                                    <stop offset="70%" stop-color="#06b6d4" stop-opacity="0.15"/>
+                                    <stop offset="100%" stop-color="#040d0a" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Glowing Aura -->
+                            <circle cx="200" cy="175" r="145" fill="url(#canopyGlow)" class="animate-pulse-slow"/>
+
+                            <!-- Floating Bio-Island Base -->
+                            <path d="M110 310 Q200 330 290 310 L265 345 Q200 365 135 345 Z" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+                            <ellipse cx="200" cy="310" rx="90" ry="16" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+
+                            <!-- Cyber Roots & Energy Circuit Lines -->
+                            <path d="M200 310 L200 210 M200 270 L155 225 M200 250 L245 205 M200 230 L170 185 M200 215 L230 175" stroke="url(#trunkGrad)" stroke-width="8" stroke-linecap="round" fill="none"/>
+                            <path d="M200 310 L200 210 M200 270 L155 225 M200 250 L245 205" stroke="#a7f3d0" stroke-width="2" stroke-dasharray="6 6" fill="none">
+                                <animate attributeName="stroke-dashoffset" from="24" to="0" dur="2s" repeatCount="indefinite"/>
+                            </path>
+
+                            <!-- Bioluminescent Leaves / Nodes -->
+                            <g fill="#10b981" opacity="0.85">
+                                <circle cx="145" cy="215" r="32"/>
+                                <circle cx="255" cy="195" r="36"/>
+                                <circle cx="200" cy="150" r="52"/>
+                                <circle cx="160" cy="165" r="38" fill="#059669"/>
+                                <circle cx="240" cy="160" r="40" fill="#0d9488"/>
+                                <circle cx="200" cy="115" r="35" fill="#34d399"/>
+                            </g>
+
+                            <!-- Glowing Fruit / Energy Orbs -->
+                            <g>
+                                <circle cx="150" cy="180" r="5" fill="#fbbf24">
+                                    <animate attributeName="r" values="4;7;4" dur="3s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="245" cy="165" r="5" fill="#22d3ee">
+                                    <animate attributeName="r" values="4;7;4" dur="2.5s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="200" cy="125" r="6" fill="#fef08a">
+                                    <animate attributeName="r" values="5;8;5" dur="3.5s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="175" cy="145" r="4" fill="#34d399"/>
+                                <circle cx="225" cy="140" r="4" fill="#fbbf24"/>
+                            </g>
+
+                            <!-- Solar Halo -->
+                            <circle cx="200" cy="165" r="95" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="12 8" opacity="0.6">
+                                <animateTransform attributeName="transform" type="rotate" from="0 200 165" to="360 200 165" dur="40s" repeatCount="indefinite"/>
+                            </circle>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TEKNOLOGI PENGHIJAUAN MASA DEPAN (3D Tilt Cards) -->
+        <section id="teknologi" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+                    <span class="text-cyan-400 font-semibold text-sm tracking-widest uppercase">Inovasi Eko-Teknologi</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Pilar Restorasi Ekosistem 2050</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        Menggabungkan kecerdasan alam yang telah berevolusi jutaan tahun dengan presisi rekayasa masa depan.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="tilt-card glass-panel glass-panel-hover rounded-3xl p-7 relative overflow-hidden group cursor-pointer">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 bg-emerald-500/15 rounded-full blur-2xl group-hover:bg-emerald-500/30 transition-all"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Kawanan Drone Penanam AI</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Armada drone bertenaga surya yang memetakan topografi tanah secara 3D dan menembakkan kapsul benih pintar berisi mikoriza serta hidrogel nutrisi ke area sulit dijangkau.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-emerald-400 font-semibold pt-4 border-t border-white/10">
+                            <span>Kecepatan: 100.000 Benih/Hari</span>
+                            <span>Akurasi 99.4%</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="tilt-card glass-panel glass-panel-hover rounded-3xl p-7 relative overflow-hidden group cursor-pointer">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 bg-cyan-500/15 rounded-full blur-2xl group-hover:bg-cyan-500/30 transition-all"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Hutan Vertikal Bio-Arsitektur</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Gedung pencakar langit yang terintegrasi dengan sistem hidroponik aeroponik tertutup, mengubah fasad beton perkotaan menjadi hutan hujan vertikal penghasil oksigen dan bio-energi.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-cyan-400 font-semibold pt-4 border-t border-white/10">
+                            <span>Serapan: 45 Ton CO₂/Gedung</span>
+                            <span>Suhu -4°C</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="tilt-card glass-panel glass-panel-hover rounded-3xl p-7 relative overflow-hidden group cursor-pointer">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 bg-amber-500/15 rounded-full blur-2xl group-hover:bg-amber-500/30 transition-all"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Lumut Bioluminescent Penyerap Karbon</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Rekayasa genetika lumut super-fotosintesis yang mampu menyerap polutan partikulat 20x lebih efektif dari pohon biasa sekaligus memancarkan cahaya alami lembut di malam hari.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-amber-400 font-semibold pt-4 border-t border-white/10">
+                            <span>Penerangan Alami Tanpa Listrik</span>
+                            <span>24/7 Filtrasi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SIMULATOR POHON MASA DEPAN (Interactive Virtual Tree Grower) -->
+        <section id="simulator" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-panel rounded-3xl p-6 sm:p-10 border-emerald-500/30">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                        <div>
+                            <span class="text-emerald-400 font-semibold text-sm tracking-widest uppercase">Laboratorium Botani Virtual</span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Simulator Pohon Masa Depan</h2>
+                        </div>
+                        <p class="text-slate-400 text-sm max-w-md">
+                            Pilih spesies rekayasa genetika, berikan air bio-mineral dan foton surya untuk menumbuhkan pohon masa depanmu secara real-time.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Canvas Area -->
+                        <div class="lg:col-span-7 relative rounded-2xl overflow-hidden bg-forest-950/90 border border-emerald-500/25 shadow-inner">
+                            <canvas id="tree-canvas" class="w-full h-[380px] sm:h-[440px] block"></canvas>
+                            
+                            <!-- Overlay Stage Badge -->
+                            <div class="absolute top-4 left-4 glass-panel px-3.5 py-1.5 rounded-xl text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                <span id="tree-stage-label">Tahap: Tunas Benih</span>
+                            </div>
+
+                            <!-- Overlay CO2 Stats -->
+                            <div class="absolute top-4 right-4 glass-panel px-3.5 py-1.5 rounded-xl text-xs font-semibold text-cyan-300">
+                                Serapan CO₂: <span id="tree-co2-stat" class="text-white font-bold">0.0</span> kg/tahun
+                            </div>
+
+                            <!-- Action Buttons Floating at Bottom of Canvas -->
+                            <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-center gap-3">
+                                <button id="btn-water" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-400/50 text-cyan-200 font-semibold text-sm backdrop-blur-md transition-all active:scale-95 flex items-center gap-2">
+                                    <span>💧</span> Siram Bio-Air
+                                </button>
+                                <button id="btn-sun" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/40 border border-amber-400/50 text-amber-200 font-semibold text-sm backdrop-blur-md transition-all active:scale-95 flex items-center gap-2">
+                                    <span>☀️</span> Sinar Foton Surya
+                                </button>
+                                <button id="btn-reset-tree" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-slate-300 text-sm backdrop-blur-md transition-all">
+                                    ↺ Tanam Ulang
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Controls & Species Selector -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-300 mb-3">1. Pilih Spesies Flora Masa Depan:</label>
+                                <div class="grid grid-cols-1 gap-3" id="species-selector">
+                                    <button data-species="biolum" class="species-btn active text-left p-4 rounded-2xl border border-emerald-400 bg-emerald-500/15 transition-all">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-display font-bold text-white">Pohon Bioluminescent</span>
+                                            <span class="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">Cahaya Malam</span>
+                                        </div>
+                                        <p class="text-xs text-slate-300 mt-1">Daun memancarkan cahaya cyan lembut & menghasilkan oksigen murni tinggi.</p>
+                                    </button>
+
+                                    <button data-species="titan" class="species-btn text-left p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-display font-bold text-white">Sequoia Penyerap Karbon</span>
+                                            <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Ultra CO₂</span>
+                                        </div>
+                                        <p class="text-xs text-slate-400 mt-1">Batang raksasa dengan kapasitas penyimpanan karbon 10x pohon konvensional.</p>
+                                    </button>
+
+                                    <button data-species="sakura" class="species-btn text-left p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-display font-bold text-white">Flora Kristal Surya</span>
+                                            <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Bio-Energi</span>
+                                        </div>
+                                        <p class="text-xs text-slate-400 mt-1">Kelopak keemasan yang mengonversi sinar UV menjadi bio-listrik untuk ekosistem sekitar.</p>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Progress Bars -->
+                            <div class="space-y-4 bg-forest-950/60 p-5 rounded-2xl border border-white/10">
+                                <div>
+                                    <div class="flex justify-between text-xs font-medium mb-1.5">
+                                        <span class="text-slate-300">Pertumbuhan Keseluruhan</span>
+                                        <span id="growth-pct" class="text-emerald-400 font-bold">15%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                        <div id="growth-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 15%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4 pt-1">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-cyan-300">Hidrasi</span>
+                                            <span id="water-pct" class="text-white">50%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                            <div id="water-bar" class="h-full bg-cyan-400 transition-all duration-300" style="width: 50%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-amber-300">Energi Surya</span>
+                                            <span id="sun-pct" class="text-white">50%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                            <div id="sun-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 50%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MINI-GAME HIBURAN: ECO-DRONE MISI PENGHIJAUAN -->
+        <section id="minigame" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wider uppercase">
+                        Zona Hiburan Interaktif
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Eco-Drone: Misi Penghijauan</h2>
+                    <p class="text-slate-400 text-sm">
+                        Kendalikan drone penanam benih! Jatuhkan kapsul biji ke tanah tandus di bawah, kumpulkan baterai surya, dan hindari awan polusi beracun.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Game Canvas Container -->
+                    <div class="lg:col-span-8 glass-panel rounded-3xl p-4 border-amber-500/20">
+                        <!-- HUD Bar -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-2">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-forest-950/80 px-3.5 py-1.5 rounded-xl border border-emerald-500/30">
+                                    <span class="text-xs text-slate-400">Skor:</span>
+                                    <span id="game-score" class="font-display font-bold text-emerald-400 text-lg ml-1">0</span>
+                                </div>
+                                <div class="bg-forest-950/80 px-3.5 py-1.5 rounded-xl border border-cyan-500/30">
+                                    <span class="text-xs text-slate-400">Level:</span>
+                                    <span id="game-level" class="font-display font-bold text-cyan-400 text-lg ml-1">1</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-forest-950/80 px-3.5 py-1.5 rounded-xl border border-rose-500/30">
+                                <span class="text-xs text-slate-400">Integritas Drone:</span>
+                                <span id="game-lives" class="text-sm tracking-widest">💚💚💚</span>
+                            </div>
+                        </div>
+
+                        <!-- Responsive Canvas Wrapper -->
+                        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#061612] via-[#0a231c] to-[#1a1612] border border-white/10">
+                            <canvas id="game-canvas" class="w-full h-[360px] sm:h-[400px] block cursor-pointer touch-none"></canvas>
+
+                            <!-- Start / Game Over Overlay -->
+                            <div id="game-overlay" class="absolute inset-0 bg-forest-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-forest-950 mb-4 shadow-lg shadow-emerald-500/30">
+                                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                    </svg>
+                                </div>
+                                <h3 id="game-overlay-title" class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Siap Menghijaukan Bumi?</h3>
+                                <p id="game-overlay-desc" class="text-slate-300 text-sm max-w-md mb-6">
+                                    Gunakan tombol <strong class="text-emerald-400">Panah Kiri/Kanan</strong> (atau sentuh layar) untuk bergerak, dan tekan <strong class="text-amber-400">Spasi / Tombol Tanam</strong> untuk menjatuhkan kapsul benih.
+                                </p>
+                                <button id="btn-start-game" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-forest-950 font-bold text-base hover:scale-105 transition-transform shadow-xl shadow-emerald-500/30">
+                                    Mulai Misi Sekarang
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Touch / On-Screen Controls for Mobile & Easy Play -->
+                        <div class="mt-4 flex items-center justify-between gap-3">
+                            <div class="flex gap-2">
+                                <button id="ctrl-left" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 active:bg-emerald-500/30 text-white font-bold select-none">
+                                    ◀ Kiri
+                                </button>
+                                <button id="ctrl-right" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 active:bg-emerald-500/30 text-white font-bold select-none">
+                                    Kanan ▶
+                                </button>
+                            </div>
+                            <button id="ctrl-drop" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-forest-950 font-bold shadow-lg shadow-emerald-500/20 active:scale-95 transition-transform select-none">
+                                🌱 Jatuhkan Benih (Spasi)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard & Guide -->
+                    <div class="lg:col-span-4 space-y-6">
+                        <div class="glass-panel rounded-3xl p-6">
+                            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2 mb-4">
+                                <span>🏆</span> Papan Peringkat Pilot Eko
+                            </h3>
+                            <ul id="leaderboard-list" class="space-y-2.5 text-sm">
+                                <!-- Diisi secara dinamis oleh JS -->
+                            </ul>
+                        </div>
+
+                        <div class="glass-panel rounded-3xl p-6 space-y-3 text-xs text-slate-300">
+                            <h4 class="font-display text-sm font-bold text-white uppercase tracking-wider">Panduan Misi</h4>
+                            <div class="flex items-center gap-3">
+                                <span class="text-lg">🌱</span>
+                                <span><strong>Kapsul Benih:</strong> Jatuhkan ke petak tanah coklat untuk menumbuhkan pohon (+100 poin).</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-lg">⚡</span>
+                                <span><strong>Orb Surya:</strong> Tangkap dengan drone untuk bonus skor (+50 poin).</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-lg">☁️</span>
+                                <span><strong>Kabut Polusi:</strong> Hindari tabrakan agar integritas drone tidak berkurang.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. KALKULATOR JEJAK HIJAU & DAMPAK GLOBAL -->
+        <section id="dampak" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto space-y-16">
+                
+                <!-- Interactive Calculator -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-6 space-y-6">
+                            <span class="text-emerald-400 font-semibold text-sm tracking-widest uppercase">Simulasi Dampak Kolektif</span>
+                            <h2 class="font-display text-3xl font-bold text-white">Kalkulator Kontribusi Hijau</h2>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Geser kontrol di bawah untuk memproyeksikan dampak ekologi jika kamu dan komunitasmu berkomitmen menanam pohon bioteknologi setiap tahunnya.
+                            </p>
+
+                            <div class="space-y-3 bg-forest-950/70 p-5 rounded-2xl border border-emerald-500/20">
+                                <div class="flex justify-between items-center">
+                                    <label for="tree-slider" class="text-sm font-medium text-slate-200">Jumlah Pohon Ditanam / Tahun:</label>
+                                    <span id="slider-val-display" class="font-display text-2xl font-bold text-emerald-400">25 Pohon</span>
+                                </div>
+                                <input id="tree-slider" type="range" min="1" max="500" value="25" class="w-full">
+                                <div class="flex justify-between text-xs text-slate-500">
+                                    <span>1 Pohon (Individu)</span>
+                                    <span>250 (Komunitas)</span>
+                                    <span>500 (Hutan Mini)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visualizer Metrics -->
+                        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-forest-950/80 border border-emerald-500/25 rounded-2xl p-5 text-center space-y-2">
+                                <div class="text-3xl">🌬️</div>
+                                <div id="calc-o2" class="font-display text-2xl font-bold text-emerald-400">2,950 kg</div>
+                                <div class="text-xs text-slate-400">Oksigen Dihasilkan / Thn</div>
+                            </div>
+
+                            <div class="bg-forest-950/80 border border-cyan-500/25 rounded-2xl p-5 text-center space-y-2">
+                                <div class="text-3xl">❄️</div>
+                                <div id="calc-co2" class="font-display text-2xl font-bold text-cyan-400">550 kg</div>
+                                <div class="text-xs text-slate-400">Karbon Terserap / Thn</div>
+                            </div>
+
+                            <div class="bg-forest-950/80 border border-amber-500/25 rounded-2xl p-5 text-center space-y-2">
+                                <div class="text-3xl">🦜</div>
+                                <div id="calc-habitat" class="font-display text-2xl font-bold text-amber-400">12 Spesies</div>
+                                <div class="text-xs text-slate-400">Habitat Satwa Terpulihkan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Global Counters -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                    <div class="glass-panel rounded-3xl p-8">
+                        <div class="font-display text-4xl sm:text-5xl font-bold text-gradient-solarpunk counter" data-target="14829500">0</div>
+                        <div class="text-slate-300 font-medium mt-2">Pohon Bio-Tech Tertanam</div>
+                    </div>
+                    <div class="glass-panel rounded-3xl p-8">
+                        <div class="font-display text-4xl sm:text-5xl font-bold text-gradient-solarpunk counter" data-target="326400">0</div>
+                        <div class="text-slate-300 font-medium mt-2">Ton CO₂ Telah Dinetralkan</div>
+                    </div>
+                    <div class="glass-panel rounded-3xl p-8">
+                        <div class="font-display text-4xl sm:text-5xl font-bold text-gradient-solarpunk counter" data-target="84200">0</div>
+                        <div class="text-slate-300 font-medium mt-2">Hektar Hutan Kembali Pulih</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. FORMULIR IKRAR HIJAU & LENCANA PENJAGA BUMI -->
+        <section id="ikrar" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-5xl mx-auto glass-panel rounded-3xl p-6 sm:p-12 border-emerald-400/30 relative overflow-hidden">
+                <div class="absolute -bottom-20 -right-20 w-72 h-72 bg-emerald-500/20 rounded-full blur-[90px] pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-6 space-y-5">
+                        <span class="text-amber-400 font-semibold text-xs tracking-widest uppercase">Komitmen Masa Depan</span>
+                        <h2 class="font-display text-3xl font-bold text-white">Jadilah Penjaga Bumi 2050</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Daftarkan namamu dalam arsip digital Aetheria untuk mendapatkan Lencana Penjaga Bumi resmi dan memulai langkah penghijauan nyata hari ini.
+                        </p>
+
+                        <form id="pledge-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Lengkap / Panggilan</label>
+                                <input type="text" id="pledge-name" required placeholder="Contoh: Raka Pratama" class="w-full px-4 py-3 rounded-xl bg-forest-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Kota / Wilayah Ekosistem</label>
+                                <input type="text" id="pledge-city" required placeholder="Contoh: Nusantara / Banjarbaru" class="w-full px-4 py-3 rounded-xl bg-forest-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors">
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-forest-950 font-bold text-sm hover:opacity-95 transition-opacity shadow-lg shadow-emerald-500/25">
+                                Terbitkan Lencana Digital Saya
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Digital Guardian Badge Preview -->
+                    <div class="md:col-span-6 flex justify-center">
+                        <div id="guardian-badge" class="w-full max-w-sm rounded-3xl bg-gradient-to-br from-[#0a2e23] via-[#061813] to-[#082229] border-2 border-emerald-400/50 p-6 shadow-2xl shadow-emerald-500/20 relative overflow-hidden">
+                            <!-- Holographic shimmer line -->
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-cyan-300 to-amber-400"></div>
+                            
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-xs font-display font-bold tracking-widest text-emerald-400">AETHERIA PASS</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-400/30">TERVERIFIKASI</span>
+                            </div>
+
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-400 to-cyan-400 flex items-center justify-center text-forest-950 shadow-lg">
+                                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] text-slate-400 uppercase tracking-wider">Penjaga Biosfer</div>
+                                    <div id="badge-holder-name" class="font-display text-xl font-bold text-white">Warga Bumi 2050</div>
+                                    <div id="badge-holder-city" class="text-xs text-cyan-400">Sektor Global</div>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-white/10 pt-4 flex items-center justify-between text-[11px] text-slate-400">
+                                <span>ID: <strong id="badge-id" class="text-slate-200 font-mono">#ECO-2050-884</strong></span>
+                                <span class="text-amber-400 font-semibold">★ Level Pionir</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-forest-950/90 py-10 px-4 text-center text-sm text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="font-display font-bold text-white">AETHERIA 2050</span>
+                <span>— Simbiosis Alam & Teknologi</span>
+            </div>
+            <p class="text-xs text-slate-500">
+                Dirancang untuk menginspirasi gerakan penghijauan masa depan yang berkelanjutan.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERAKTIF LENGKAP -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* =========================================================
+               1. SISTEM NOTIFIKASI TOAST & NAVIGASI MOBILE
+            ========================================================= */
+            function showToast(message, type = 'emerald') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                const borderColors = {
+                    emerald: 'border-emerald-400/50 text-emerald-200',
+                    cyan: 'border-cyan-400/50 text-cyan-200',
+                    amber: 'border-amber-400/50 text-amber-200'
+                };
+                toast.className = `glass-panel px-4 py-3 rounded-xl border ${borderColors[type] || borderColors.emerald} text-xs sm:text-sm font-medium shadow-xl transform transition-all duration-300 translate-y-4 opacity-0`;
+                toast.textContent = message;
+                container.appendChild(toast);
+
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-4', 'opacity-0');
+                });
+
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3200);
+            }
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            /* =========================================================
+               2. WEB AUDIO API (EFEK SUARA ALAM & SINTESIS HARMONIK)
+            ========================================================= */
+            let audioCtx = null;
+            let isAudioEnabled = false;
+            let ambientOsc = null;
+            let ambientGain = null;
+
+            const audioToggleBtn = document.getElementById('audio-toggle');
+            const iconSoundOff = document.getElementById('icon-sound-off');
+            const iconSoundOn = document.getElementById('icon-sound-on');
+            const audioLabel = document.getElementById('audio-label');
+
+            function initAudio() {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playChime(freq = 523.25, duration = 0.5, type = 'sine') {
+                if (!isAudioEnabled) return;
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + duration);
+
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            }
+
+            audioToggleBtn.addEventListener('click', () => {
+                isAudioEnabled = !isAudioEnabled;
+                if (isAudioEnabled) {
+                    initAudio();
+                    iconSoundOff.classList.add('hidden');
+                    iconSoundOn.classList.remove('hidden');
+                    audioLabel.textContent = 'Suara: Aktif';
+                    playChime(440, 0.6);
+                    showToast('Audio sintetis bio-harmonik diaktifkan', 'cyan');
+                } else {
+                    iconSoundOff.classList.remove('hidden');
+                    iconSoundOn.classList.add('hidden');
+                    audioLabel.textContent = 'Suara: Mati';
+                }
+            });
+
+            /* =========================================================
+               3. LATAR BELAKANG PARTIKEL KUNANG-KUNANG INTERAKTIF
+            ========================================================= */
+            const bgCanvas = document.getElementById('bg-particles');
+            const bgCtx = bgCanvas.getContext('2d');
+            let particles = [];
+            let mouse = { x: null, y: null };
+
+            function resizeBgCanvas() {
+                bgCanvas.width = window.innerWidth;
+                bgCanvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeBgCanvas);
+            resizeBgCanvas();
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            class Firefly {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * bgCanvas.width;
+                    this.y = Math.random() * bgCanvas.height;
+                    this.size = Math.random() * 2.5 + 1;
+                    this.speedX = (Math.random() - 0.5) * 0.6;
+                    this.speedY = (Math.random() - 0.5) * 0.6 - 0.15;
+                    const colors = ['#34d399', '#22d3ee', '#fbbf24'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.alpha = Math.random() * 0.6 + 0.2;
+                    this.pulseSpeed = Math.random() * 0.02 + 0.005;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.alpha += Math.sin(Date.now() * this.pulseSpeed) * 0.01;
+
+                    // Reaksi lembut terhadap kursor
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = mouse.x - this.x;
+                        const dy = mouse.y - this.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 140) {
+                            this.x -= (dx / dist) * 0.8;
+                            this.y -= (dy / dist) * 0.8;
+                        }
+                    }
+
+                    if (this.x < 0 || this.x > bgCanvas.width || this.y < 0 || this.y > bgCanvas.height) {
+                        this.reset();
+                    }
+                }
+                draw() {
+                    bgCtx.save();
+                    bgCtx.globalAlpha = Math.max(0.1, Math.min(0.85, this.alpha));
+                    bgCtx.fillStyle = this.color;
+                    bgCtx.shadowBlur = 10;
+                    bgCtx.shadowColor = this.color;
+                    bgCtx.beginPath();
+                    bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    bgCtx.fill();
+                    bgCtx.restore();
+                }
+            }
+
+            for (let i = 0; i < 65; i++) particles.push(new Firefly());
+
+            function animateBg() {
+                bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateBg);
+            }
+            animateBg();
+
+            /* =========================================================
+               4. SCROLL REVEAL, COUNTER ANGKA, & 3D TILT CARDS
+            ========================================================= */
+            const revealEls = document.querySelectorAll('.reveal');
+            const counters = document.querySelectorAll('.counter');
+            let countersStarted = false;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        if (entry.target.id === 'dampak' && !countersStarted) {
+                            countersStarted = true;
+                            counters.forEach(counter => {
+                                const target = +counter.getAttribute('data-target');
+                                const duration = 2000;
+                                const step = target / (duration / 16);
+                                let current = 0;
+                                const updateCounter = () => {
+                                    current += step;
+                                    if (current < target) {
+                                        counter.textContent = Math.floor(current).toLocaleString('id-ID');
+                                        requestAnimationFrame(updateCounter);
+                                    } else {
+                                        counter.textContent = target.toLocaleString('id-ID');
+                                    }
+                                };
+                                updateCounter();
+                            });
+                        }
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealEls.forEach(el => observer.observe(el));
+
+            // 3D Tilt Effect pada kartu teknologi
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rotateX = ((y / rect.height) - 0.5) * -10;
+                    const rotateY = ((x / rect.width) - 0.5) * 10;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+
+            /* =========================================================
+               5. SIMULATOR POHON MASA DEPAN (INTERACTIVE TREE GROWER)
+            ========================================================= */
+            const treeCanvas = document.getElementById('tree-canvas');
+            const tCtx = treeCanvas.getContext('2d');
+
+            let treeState = {
+                species: 'biolum',
+                growth: 15, // 10 to 100
+                water: 50,
+                sun: 50,
+                sparkles: []
+            };
+
+            const speciesConfig = {
+                biolum: {
+                    trunk: '#0f766e',
+                    leafPrimary: '#10b981',
+                    leafGlow: '#22d3ee',
+                    fruit: '#a5f3fc',
+                    co2Factor: 1.4
+                },
+                titan: {
+                    trunk: '#78350f',
+                    leafPrimary: '#059669',
+                    leafGlow: '#34d399',
+                    fruit: '#fde047',
+                    co2Factor: 2.5
+                },
+                sakura: {
+                    trunk: '#4c1d95',
+                    leafPrimary: '#f59e0b',
+                    leafGlow: '#fcd34d',
+                    fruit: '#fef08a',
+                    co2Factor: 1.7
+                }
+            };
+
+            function resizeTreeCanvas() {
+                const rect = treeCanvas.getBoundingClientRect();
+                treeCanvas.width = rect.width;
+                treeCanvas.height = rect.height;
+            }
+            window.addEventListener('resize', resizeTreeCanvas);
+            resizeTreeCanvas();
+
+            function addTreeSparkles(color, count = 18) {
+                for (let i = 0; i < count; i++) {
+                    treeState.sparkles.push({
+                        x: treeCanvas.width / 2 + (Math.random() - 0.5) * 180,
+                        y: treeCanvas.height - 90 - Math.random() * 160,
+                        vx: (Math.random() - 0.5) * 1.5,
+                        vy: -Math.random() * 2 - 0.5,
+                        life: 1,
+                        color
+                    });
+                }
+            }
+
+            function updateTreeUI() {
+                document.getElementById('growth-pct').textContent = `${Math.round(treeState.growth)}%`;
+                document.getElementById('growth-bar').style.width = `${treeState.growth}%`;
+                document.getElementById('water-pct').textContent = `${Math.round(treeState.water)}%`;
+                document.getElementById('water-bar').style.width = `${treeState.water}%`;
+                document.getElementById('sun-pct').textContent = `${Math.round(treeState.sun)}%`;
+                document.getElementById('sun-bar').style.width = `${treeState.sun}%`;
+
+                const cfg = speciesConfig[treeState.species];
+                const co2 = (treeState.growth * 0.45 * cfg.co2Factor).toFixed(1);
+                document.getElementById('tree-co2-stat').textContent = co2;
+
+                let stage = 'Tunas Benih';
+                if (treeState.growth >= 85) stage = 'Pohon Purba Bio-Futuristik';
+                else if (treeState.growth >= 55) stage = 'Pohon Dewasa Bercahaya';
+                else if (treeState.growth >= 30) stage = 'Pohon Muda Tumbuh';
+                document.getElementById('tree-stage-label').textContent = `Tahap: ${stage}`;
+            }
+
+            // Recursive Fractal Cyber-Organic Tree Drawer
+            function drawBranch(x, y, len, angle, depth, maxDepth, cfg) {
+                if (depth > maxDepth) return;
+
+                const endX = x + Math.sin(angle) * len;
+                const endY = y - Math.cos(angle) * len;
+
+                tCtx.beginPath();
+                tCtx.moveTo(x, y);
+                tCtx.lineTo(endX, endY);
+                tCtx.strokeStyle = cfg.trunk;
+                tCtx.lineWidth = Math.max(1.5, (maxDepth - depth + 1) * 2.2);
+                tCtx.lineCap = 'round';
+                tCtx.stroke();
+
+                // Bioluminescent energy vein
+                if (depth <= 2) {
+                    tCtx.beginPath();
+                    tCtx.moveTo(x, y);
+                    tCtx.lineTo(endX, endY);
+                    tCtx.strokeStyle = cfg.leafGlow;
+                    tCtx.lineWidth = 1;
+                    tCtx.stroke();
+                }
+
+                // Draw glowing foliage clusters near tips
+                if (depth >= maxDepth - 1) {
+                    tCtx.save();
+                    tCtx.fillStyle = depth === maxDepth ? cfg.leafGlow : cfg.leafPrimary;
+                    tCtx.globalAlpha = 0.72;
+                    tCtx.shadowBlur = 14;
+                    tCtx.shadowColor = cfg.leafGlow;
+                    tCtx.beginPath();
+                    tCtx.arc(endX, endY, 10 + (treeState.growth * 0.14), 0, Math.PI * 2);
+                    tCtx.fill();
+
+                    if (depth === maxDepth && treeState.growth > 60) {
+                        tCtx.fillStyle = cfg.fruit;
+                        tCtx.beginPath();
+                        tCtx.arc(endX + 6, endY + 4, 3.5, 0, Math.PI * 2);
+                        tCtx.fill();
+                    }
+                    tCtx.restore();
+                }
+
+                const sway = Math.sin(Date.now() * 0.0015 + depth) * 0.04;
+                drawBranch(endX, endY, len * 0.76, angle - 0.42 + sway, depth + 1, maxDepth, cfg);
+                drawBranch(endX, endY, len * 0.76, angle + 0.42 + sway, depth + 1, maxDepth, cfg);
+            }
+
+            function renderTreeLoop() {
+                tCtx.clearRect(0, 0, treeCanvas.width, treeCanvas.height);
+
+                const cx = treeCanvas.width / 2;
+                const groundY = treeCanvas.height - 55;
+                const cfg = speciesConfig[treeState.species];
+
+                // Ground Hologram Disc
+                const grad = tCtx.createRadialGradient(cx, groundY, 10, cx, groundY, 130);
+                grad.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
+                grad.addColorStop(1, 'rgba(4, 13, 10, 0)');
+                tCtx.fillStyle = grad;
+                tCtx.beginPath();
+                tCtx.ellipse(cx, groundY, 130, 24, 0, 0, Math.PI * 2);
+                tCtx.fill();
+
+                tCtx.strokeStyle = 'rgba(52, 211, 153, 0.5)';
+                tCtx.lineWidth = 1.5;
+                tCtx.beginPath();
+                tCtx.ellipse(cx, groundY, 95, 16, 0, 0, Math.PI * 2);
+                tCtx.stroke();
+
+                // Tree Trunk & Branches scaled by growth
+                const maxDepth = Math.min(5, Math.floor(treeState.growth / 18) + 1);
+                const baseLen = 32 + (treeState.growth * 0.68);
+                drawBranch(cx, groundY, baseLen, 0, 1, maxDepth, cfg);
+
+                // Sparkles
+                treeState.sparkles.forEach((s, idx) => {
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.life -= 0.02;
+                    if (s.life <= 0) {
+                        treeState.sparkles.splice(idx, 1);
+                        return;
+                    }
+                    tCtx.save();
+                    tCtx.globalAlpha = s.life;
+                    tCtx.fillStyle = s.color;
+                    tCtx.beginPath();
+                    tCtx.arc(s.x, s.y, 3, 0, Math.PI * 2);
+                    tCtx.fill();
+                    tCtx.restore();
+                });
+
+                requestAnimationFrame(renderTreeLoop);
+            }
+            renderTreeLoop();
+            updateTreeUI();
+
+            // Simulator Button Controls
+            document.getElementById('btn-water').addEventListener('click', () => {
+                treeState.water = Math.min(100, treeState.water + 20);
+                treeState.growth = Math.min(100, treeState.growth + 8);
+                addTreeSparkles('#22d3ee');
+                playChime(587.33, 0.45);
+                updateTreeUI();
+            });
+
+            document.getElementById('btn-sun').addEventListener('click', () => {
+                treeState.sun = Math.min(100, treeState.sun + 20);
+                treeState.growth = Math.min(100, treeState.growth + 9);
+                addTreeSparkles('#fbbf24');
+                playChime(659.25, 0.45);
+                updateTreeUI();
+            });
+
+            document.getElementById('btn-reset-tree').addEventListener('click', () => {
+                treeState.growth = 15;
+                treeState.water = 50;
+                treeState.sun = 50;
+                updateTreeUI();
+                showToast('Benih baru ditanam di ruang simulasi.', 'emerald');
+            });
+
+            document.querySelectorAll('.species-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.species-btn').forEach(b => {
+                        b.classList.remove('border-emerald-400', 'bg-emerald-500/15');
+                        b.classList.add('border-white/10', 'bg-white/5');
+                    });
+                    btn.classList.remove('border-white/10', 'bg-white/5');
+                    btn.classList.add('border-emerald-400', 'bg-emerald-500/15');
+                    treeState.species = btn.dataset.species;
+                    addTreeSparkles('#34d399', 24);
+                    playChime(523.25, 0.4);
+                    updateTreeUI();
+                });
+            });
+
+            /* =========================================================
+               6. MINI-GAME HIBURAN: ECO-DRONE MISI PENGHIJAUAN
+            ========================================================= */
+            const gameCanvas = document.getElementById('game-canvas');
+            const gCtx = gameCanvas.getContext('2d');
+            const overlay = document.getElementById('game-overlay');
+            const overlayTitle = document.getElementById('game-overlay-title');
+            const overlayDesc = document.getElementById('game-overlay-desc');
+            const btnStartGame = document.getElementById('btn-start-game');
+
+            let gameRunning = false;
+            let score = 0;
+            let level = 1;
+            let lives = 3;
+
+            let drone = { x: 200, y: 55, w: 48, h: 22, speed: 6, vx: 0 };
+            let seeds = [];
+            let clouds = [];
+            let orbs = [];
+            let plots = []; // Petak tanah di bawah
+
+            // Leaderboard lokal
+            let leaderboard = JSON.parse(localStorage.getItem('aetheria_leaderboard')) || [
+                { name: 'Aria_Solarpunk', score: 1850 },
+                { name: 'RimbaGuardian', score: 1400 },
+                { name: 'Bima_EcoTech', score: 950 }
+            ];
+
+            function renderLeaderboard() {
+                const list = document.getElementById('leaderboard-list');
+                list.innerHTML = leaderboard
+                    .sort((a, b) => b.score - a.score)
+                    .slice(0, 5)
+                    .map((item, idx) => `
+                        <li class="flex items-center justify-between p-2.5 rounded-xl bg-forest-950/70 border border-white/10">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-lg ${idx === 0 ? 'bg-amber-400 text-forest-950 font-bold' : 'bg-white/10 text-slate-300'} flex items-center justify-center text-xs">${idx + 1}</span>
+                                <span class="text-slate-200 font-medium">${item.name}</span>
+                            </div>
+                            <span class="font-display font-bold text-emerald-400">${item.score}</span>
+                        </li>
+                    `).join('');
+            }
+            renderLeaderboard();
+
+            function resizeGameCanvas() {
+                const rect = gameCanvas.getBoundingClientRect();
+                gameCanvas.width = rect.width;
+                gameCanvas.height = rect.height;
+                initPlots();
+            }
+
+            function initPlots() {
+                plots = [];
+                const count = 6;
+                const slotW = gameCanvas.width / count;
+                for (let i = 0; i < count; i++) {
+                    plots.push({
+                        x: i * slotW + 10,
+                        w: slotW - 20,
+                        planted: false,
+                        treeHeight: 0
+                    });
+                }
+            }
+            window.addEventListener('resize', resizeGameCanvas);
+            resizeGameCanvas();
+
+            function updateGameHUD() {
+                document.getElementById('game-score').textContent = score;
+                document.getElementById('game-level').textContent = level;
+                document.getElementById('game-lives').textContent = '💚'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives));
+            }
+
+            function startGame() {
+                resizeGameCanvas();
+                score = 0;
+                level = 1;
+                lives = 3;
+                drone.x = gameCanvas.width / 2 - drone.w / 2;
+                seeds = [];
+                clouds = [];
+                orbs = [];
+                initPlots();
+                updateGameHUD();
+                overlay.classList.add('hidden');
+                gameRunning = true;
+                playChime(523.25, 0.4);
+                gameLoop();
+            }
+
+            function endGame() {
+                gameRunning = false;
+                overlayTitle.textContent = 'Misi Selesai!';
+                overlayDesc.innerHTML = `Skor Akhir Anda: <strong class="text-emerald-400 text-lg">${score}</strong> poin (Level ${level}). Terima kasih telah menghijaukan sektor ini!`;
+                btnStartGame.textContent = 'Main Lagi';
+                overlay.classList.remove('hidden');
+
+                const playerName = document.getElementById('pledge-name').value.trim() || 'Pilot_Tamu';
+                leaderboard.push({ name: playerName, score });
+                leaderboard = leaderboard.sort((a, b) => b.score - a.score).slice(0, 5);
+                localStorage.setItem('aetheria_leaderboard', JSON.stringify(leaderboard));
+                renderLeaderboard();
+            }
+
+            function dropSeed() {
+                if (!gameRunning) return;
+                if (seeds.length < 3) {
+                    seeds.push({
+                        x: drone.x + drone.w / 2,
+                        y: drone.y + drone.h,
+                        vy: 5
+                    });
+                    playChime(783.99, 0.2);
+                }
+            }
+
+            // Keyboard & Touch Controls
+            const keys = {};
+            window.addEventListener('keydown', (e) => {
+                keys[e.code] = true;
+                if (e.code === 'Space' && gameRunning) {
+                    e.preventDefault();
+                    dropSeed();
+                }
+            });
+            window.addEventListener('keyup', (e) => keys[e.code] = false);
+
+            const ctrlLeft = document.getElementById('ctrl-left');
+            const ctrlRight = document.getElementById('ctrl-right');
+            const ctrlDrop = document.getElementById('ctrl-drop');
+
+            ctrlLeft.addEventListener('mousedown', () => keys['ArrowLeft'] = true);
+            ctrlLeft.addEventListener('mouseup', () => keys['ArrowLeft'] = false);
+            ctrlLeft.addEventListener('touchstart', (e) => { e.preventDefault(); keys['ArrowLeft'] = true; });
+            ctrlLeft.addEventListener('touchend', () => keys['ArrowLeft'] = false);
+
+            ctrlRight.addEventListener('mousedown', () => keys['ArrowRight'] = true);
+            ctrlRight.addEventListener('mouseup', () => keys['ArrowRight'] = false);
+            ctrlRight.addEventListener('touchstart', (e) => { e.preventDefault(); keys['ArrowRight'] = true; });
+            ctrlRight.addEventListener('touchend', () => keys['ArrowRight'] = false);
+
+            ctrlDrop.addEventListener('click', dropSeed);
+            btnStartGame.addEventListener('click', startGame);
+
+            function gameLoop() {
+                if (!gameRunning) return;
+
+                gCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+                const groundY = gameCanvas.height - 32;
+
+                // Move Drone
+                if (keys['ArrowLeft'] || keys['KeyA']) drone.x -= drone.speed;
+                if (keys['ArrowRight'] || keys['KeyD']) drone.x += drone.speed;
+                drone.x = Math.max(10, Math.min(gameCanvas.width - drone.w - 10, drone.x));
+
+                // Spawn Pollution Clouds & Solar Orbs
+                if (Math.random() < 0.015 + level * 0.004) {
+                    const fromLeft = Math.random() < 0.5;
+                    clouds.push({
+                        x: fromLeft ? -40 : gameCanvas.width + 40,
+                        y: 110 + Math.random() * (groundY - 170),
+                        vx: (fromLeft ? 1 : -1) * (1.8 + level * 0.35),
+                        r: 22
+                    });
+                }
+                if (Math.random() < 0.012) {
+                    orbs.push({
+                        x: Math.random() * (gameCanvas.width - 40) + 20,
+                        y: 110 + Math.random() * (groundY - 170),
+                        r: 11,
+                        life: 320
+                    });
+                }
+
+                // Draw Ground & Plots
+                gCtx.fillStyle = '#291d16';
+                gCtx.fillRect(0, groundY, gameCanvas.width, 32);
+
+                let allPlanted = true;
+                plots.forEach(p => {
+                    if (!p.planted) allPlanted = false;
+                    gCtx.fillStyle = p.planted ? '#065f46' : '#573b26';
+                    gCtx.fillRect(p.x, groundY, p.w, 12);
+
+                    if (p.planted) {
+                        if (p.treeHeight < 42) p.treeHeight += 0.8;
+                        const tx = p.x + p.w / 2;
+                        gCtx.strokeStyle = '#10b981';
+                        gCtx.lineWidth = 4;
+                        gCtx.beginPath();
+                        gCtx.moveTo(tx, groundY);
+                        gCtx.lineTo(tx, groundY - p.treeHeight);
+                        gCtx.stroke();
+
+                        gCtx.fillStyle = '#34d399';
+                        gCtx.beginPath();
+                        gCtx.arc(tx, groundY - p.treeHeight, p.treeHeight * 0.45, 0, Math.PI * 2);
+                        gCtx.fill();
+                    }
+                });
+
+                // Level Up when all plots planted
+                if (allPlanted) {
+                    level++;
+                    score += 250;
+                    updateGameHUD();
+                    playChime(880, 0.6);
+                    showToast(`Level ${level}! Sektor berhasil dihijaukan (+250 Poin)`, 'emerald');
+                    initPlots();
+                }
+
+                // Update & Draw Seeds
+                seeds.forEach((s, idx) => {
+                    s.y += s.vy;
+                    gCtx.fillStyle = '#34d399';
+                    gCtx.beginPath();
+                    gCtx.arc(s.x, s.y, 6, 0, Math.PI * 2);
+                    gCtx.fill();
+
+                    if (s.y >= groundY) {
+                        plots.forEach(p => {
+                            if (!p.planted && s.x >= p.x && s.x <= p.x + p.w) {
+                                p.planted = true;
+                                score += 100;
+                                updateGameHUD();
+                                playChime(659.25, 0.35);
+                            }
+                        });
+                        seeds.splice(idx, 1);
+                    }
+                });
+
+                // Update & Draw Solar Orbs
+                orbs.forEach((o, idx) => {
+                    o.life--;
+                    if (o.life <= 0) {
+                        orbs.splice(idx, 1);
+                        return;
+                    }
+                    gCtx.save();
+                    gCtx.fillStyle = '#fbbf24';
+                    gCtx.shadowBlur = 12;
+                    gCtx.shadowColor = '#fbbf24';
+                    gCtx.beginPath();
+                    gCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+                    gCtx.fill();
+                    gCtx.restore();
+
+                    // Check collision with seeds or drone
+                    seeds.forEach((s, sIdx) => {
+                        if (Math.hypot(s.x - o.x, s.y - o.y) < o.r + 8) {
+                            score += 50;
+                            updateGameHUD();
+                            playChime(987.77, 0.25);
+                            orbs.splice(idx, 1);
+                        }
+                    });
+                });
+
+                // Update & Draw Pollution Clouds
+                clouds.forEach((c, idx) => {
+                    c.x += c.vx;
+                    if (c.x < -60 || c.x > gameCanvas.width + 60) {
+                        clouds.splice(idx, 1);
+                        return;
+                    }
+                    gCtx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+                    gCtx.beginPath();
+                    gCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+                    gCtx.arc(c.x - 14, c.y + 4, 15, 0, Math.PI * 2);
+                    gCtx.arc(c.x + 14, c.y + 4, 15, 0, Math.PI * 2);
+                    gCtx.fill();
+
+                    // Collision with seeds destroys seed
+                    seeds.forEach((s, sIdx) => {
+                        if (Math.hypot(s.x - c.x, s.y - c.y) < c.r + 6) {
+                            seeds.splice(sIdx, 1);
+                            lives--;
+                            updateGameHUD();
+                            showToast('Kapsul benih terkena kabut polusi!', 'amber');
+                            if (lives <= 0) endGame();
+                        }
+                    });
+                });
+
+                // Draw Eco-Drone
+                gCtx.save();
+                gCtx.fillStyle = '#22d3ee';
+                gCtx.shadowBlur = 15;
+                gCtx.shadowColor = '#22d3ee';
+                gCtx.beginPath();
+                gCtx.roundRect(drone.x, drone.y, drone.w, drone.h, 10);
+                gCtx.fill();
+
+                // Rotors
+                const rotorW = 18 + Math.sin(Date.now() * 0.08) * 6;
+                gCtx.strokeStyle = '#a7f3d0';
+                gCtx.lineWidth = 2.5;
+                gCtx.beginPath();
+                gCtx.moveTo(drone.x + 8 - rotorW / 2, drone.y - 5);
+                gCtx.lineTo(drone.x + 8 + rotorW / 2, drone.y - 5);
+                gCtx.moveTo(drone.x + drone.w - 8 - rotorW / 2, drone.y - 5);
+                gCtx.lineTo(drone.x + drone.w - 8 + rotorW / 2, drone.y - 5);
+                gCtx.stroke();
+                gCtx.restore();
+
+                requestAnimationFrame(gameLoop);
+            }
+
+            /* =========================================================
+               7. KALKULATOR JEJAK HIJAU & FORMULIR IKRAR DIGITAL
+            ========================================================= */
+            const treeSlider = document.getElementById('tree-slider');
+            const sliderDisplay = document.getElementById('slider-val-display');
+            const calcO2 = document.getElementById('calc-o2');
+            const calcCO2 = document.getElementById('calc-co2');
+            const calcHabitat = document.getElementById('calc-habitat');
+
+            treeSlider.addEventListener('input', (e) => {
+                const count = +e.target.value;
+                sliderDisplay.textContent = `${count} Pohon`;
+                calcO2.textContent = `${(count * 118).toLocaleString('id-ID')} kg`;
+                calcCO2.textContent = `${(count * 22).toLocaleString('id-ID')} kg`;
+                calcHabitat.textContent = `${Math.max(1, Math.ceil(count * 0.48))} Spesies`;
+            });
+
+            // Pledge Form -> Instant Digital Badge
+            const pledgeForm = document.getElementById('pledge-form');
+            pledgeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('pledge-name').value.trim();
+                const city = document.getElementById('pledge-city').value.trim();
+                if (!name || !city) return;
+
+                document.getElementById('badge-holder-name').textContent = name;
+                document.getElementById('badge-holder-city').textContent = `Sektor ${city}`;
+                const randomId = Math.floor(100 + Math.random() * 900);
+                document.getElementById('badge-id').textContent = `#ECO-2050-${randomId}`;
+
+                playChime(659.25, 0.7);
+                showToast(`Selamat ${name}! Lencana Penjaga Bumi 2050 telah diterbitkan.`, 'emerald');
+            });
+        });
+    </script>
+</body>
+</html>
